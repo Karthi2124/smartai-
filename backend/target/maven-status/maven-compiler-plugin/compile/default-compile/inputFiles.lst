@@ -1,0 +1,9 @@
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/SmartBuyApplication.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/controller/ProductController.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/controller/UserController.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/entity/Product.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/entity/User.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/repository/ProductRepository.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/repository/UserRepository.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/service/ProductService.java
+/Applications/XAMPP/xamppfiles/htdocs/smartbuy/backend/src/main/java/com/smartbuyai/service/UserService.java

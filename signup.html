@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBuy AI | Sign Up</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-card fade-in">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <div class="logo-icon mb-2">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <h2 class="fw-bold mb-1 text-primary">SmartBuy AI</h2>
+                <p class="text-muted">Create an account to compare prices and track deals</p>
+            </div>
+
+            <!-- Error Alerts -->
+            <div id="errorAlert" class="alert alert-danger alert-dismissible fade show d-none" role="alert">
+                <span id="errorMessage">Please correct the highlighted errors.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+            <!-- Register Form -->
+            <form id="signupForm" novalidate>
+                <!-- Full Name -->
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="fullName" placeholder="John Doe" required minlength="3">
+                    <label for="fullName"><i class="fa-regular fa-user me-2"></i>Full Name</label>
+                    <div class="invalid-feedback">Name must be at least 3 characters.</div>
+                </div>
+
+                <!-- Email -->
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com" required>
+                    <label for="signupEmail"><i class="fa-regular fa-envelope me-2"></i>Email Address</label>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-floating mb-3">
+                    <input type="tel" class="form-control" id="signupPhone" placeholder="1234567890" required pattern="[0-9]{10}">
+                    <label for="signupPhone"><i class="fa-solid fa-phone me-2"></i>Phone Number</label>
+                    <div class="invalid-feedback">Please enter a valid 10-digit phone number.</div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-floating mb-2">
+                    <input type="password" class="form-control" id="signupPassword" placeholder="Password" required minlength="6">
+                    <label for="signupPassword"><i class="fa-solid fa-lock me-2"></i>Password</label>
+                    <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                </div>
+
+                <!-- Password Strength Meter -->
+                <div class="mb-3 px-1">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Password Strength:</span>
+                        <span id="strengthText" class="fw-bold small text-secondary">None</span>
+                    </div>
+                    <div class="strength-meter-container">
+                        <div id="bar1" class="strength-bar"></div>
+                        <div id="bar2" class="strength-bar"></div>
+                        <div id="bar3" class="strength-bar"></div>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                    <label for="confirmPassword"><i class="fa-solid fa-circle-check me-2"></i>Confirm Password</label>
+                    <div class="invalid-feedback">Passwords do not match.</div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                    <label class="form-check-label text-muted small" for="termsCheck">
+                        I agree to the <a href="#" class="text-decoration-none text-primary fw-semibold">Terms & Conditions</a>
+                    </label>
+                    <div class="invalid-feedback">You must agree before registering.</div>
+                </div>
+
+                <!-- Register Button -->
+                <button type="submit" class="btn btn-premium w-100 mb-3">
+                    <i class="fa-solid fa-user-plus me-2"></i>Sign Up
+                </button>
+            </form>
+
+            <!-- Redirect to login -->
+            <div class="text-center mt-3">
+                <span class="text-muted small">Already have an account? </span>
+                <a href="login.html" class="text-decoration-none text-primary fw-bold small">Log in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Client-side logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const signupForm = document.getElementById("signupForm");
+            const passwordInput = document.getElementById("signupPassword");
+            const confirmInput = document.getElementById("confirmPassword");
+            const strengthText = document.getElementById("strengthText");
+            
+            const bar1 = document.getElementById("bar1");
+            const bar2 = document.getElementById("bar2");
+            const bar3 = document.getElementById("bar3");
+
+            // Keystroke listener for Password Strength Indicator
+            passwordInput.addEventListener("input", () => {
+                const val = passwordInput.value;
+                let score = 0;
+
+                if (val.length >= 6) score++;
+                if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+                if (/[^A-Za-z0-9]/.test(val)) score++;
+
+                // Reset bars
+                bar1.style.backgroundColor = "transparent";
+                bar2.style.backgroundColor = "transparent";
+                bar3.style.backgroundColor = "transparent";
+
+                if (val.length === 0) {
+                    strengthText.textContent = "None";
+                    strengthText.className = "fw-bold small text-secondary";
+                } else if (score === 1) {
+                    strengthText.textContent = "Weak";
+                    strengthText.className = "fw-bold small text-danger";
+                    bar1.style.backgroundColor = "#dc3545";
+                } else if (score === 2) {
+                    strengthText.textContent = "Medium";
+                    strengthText.className = "fw-bold small text-warning";
+                    bar1.style.backgroundColor = "#ffc107";
+                    bar2.style.backgroundColor = "#ffc107";
+                } else if (score === 3) {
+                    strengthText.textContent = "Strong";
+                    strengthText.className = "fw-bold small text-success";
+                    bar1.style.backgroundColor = "#198754";
+                    bar2.style.backgroundColor = "#198754";
+                    bar3.style.backgroundColor = "#198754";
+                }
+            });
+
+            // Submission logic
+            signupForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const nameInput = document.getElementById("fullName");
+                const emailInput = document.getElementById("signupEmail");
+                const errorAlert = document.getElementById("errorAlert");
+                const errorMessage = document.getElementById("errorMessage");
+
+                errorAlert.classList.add("d-none");
+                signupForm.classList.remove("was-validated");
+
+                // Validate Passwords match
+                if (passwordInput.value !== confirmInput.value) {
+                    confirmInput.setCustomValidity("Passwords do not match");
+                } else {
+                    confirmInput.setCustomValidity("");
+                }
+
+                if (!signupForm.checkValidity()) {
+                    signupForm.classList.add("was-validated");
+                    return;
+                }
+
+                const email = emailInput.value.trim().toLowerCase();
+                const name = nameInput.value.trim();
+                const password = passwordInput.value;
+                const phone = document.getElementById("signupPhone").value.trim();
+
+                // Send register request to backend REST API
+                fetch("http://localhost:8080/api/users/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fullName: name,
+                        email: email,
+                        password: password,
+                        phone: phone
+                    })
+                })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    } else {
+                        return response.json().then(err => {
+                            throw new Error(err.message || "Registration failed. Email might already be taken.");
+                        });
+                    }
+                })
+                .then(data => {
+                    alert("Account created successfully! Please login.");
+                    window.location.href = "login.html";
+                })
+                .catch(err => {
+                    errorMessage.textContent = err.message;
+                    errorAlert.classList.remove("d-none");
+                });
+            });
+        });
+    </script>
+</body>
+</html>

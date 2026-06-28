@@ -1,0 +1,274 @@
+/* ========================================================
+   SmartBuy AI - Modern Premium Stylesheet
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-font: 'Outfit', sans-serif;
+    --primary-color: #0d6efd;
+    --secondary-color: #6f42c1;
+    --gradient-primary: linear-gradient(135deg, #0d6efd 0%, #6f42c1 100%);
+    --gradient-hover: linear-gradient(135deg, #0b5ed7 0%, #59359a 100%);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Global Font Override */
+body {
+    font-family: var(--primary-font);
+    background-color: #f8f9fa;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Premium Auth Page Layout */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glassmorphism Abstract background shapes */
+.auth-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    top: -50px;
+    left: -50px;
+    animation: floating-shape 8s infinite alternate ease-in-out;
+}
+
+.auth-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    bottom: -50px;
+    right: -50px;
+    animation: floating-shape 6s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes floating-shape {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(20px) scale(1.05); }
+}
+
+/* Glassmorphism Card styling */
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--glass-shadow);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    z-index: 10;
+    transition: var(--transition-smooth);
+}
+
+.auth-card:hover {
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+}
+
+/* Floating labels and inputs */
+.form-floating > .form-control {
+    border-radius: 12px;
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.5);
+    transition: var(--transition-smooth);
+}
+
+.form-floating > .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+    background-color: #fff;
+}
+
+/* Premium Gradient Button */
+.btn-premium {
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.btn-premium:hover {
+    background: var(--gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+}
+
+.btn-premium:active {
+    transform: translateY(0);
+}
+
+/* Social buttons */
+.btn-social {
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: white;
+    font-weight: 500;
+    color: #495057;
+    transition: var(--transition-smooth);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+}
+
+.btn-social:hover {
+    background: #f8f9fa;
+    border-color: rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Custom Text Divider */
+.divider-container {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.divider-container::before,
+.divider-container::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.divider-container:not(:empty)::before {
+    margin-right: .5em;
+}
+
+.divider-container:not(:empty)::after {
+    margin-left: .5em;
+}
+
+.divider-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Password Strength Meter */
+.strength-meter-container {
+    height: 6px;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+    display: flex;
+    gap: 2px;
+}
+
+.strength-bar {
+    height: 100%;
+    flex: 1;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+    border-radius: 3px;
+}
+
+/* Micro-animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo animation */
+.logo-icon {
+    font-size: 2.2rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: logo-spin 6s infinite ease-in-out alternate;
+}
+
+@keyframes logo-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(15deg); }
+}
+
+/* Dark mode configurations */
+body.bg-dark {
+    background-color: #121212 !important;
+}
+
+body.bg-dark .navbar {
+    background-color: #1e1e1e !important;
+}
+
+body.bg-dark .card {
+    background-color: #1e1e1e;
+    color: #fff;
+    border-color: #2d2d2d;
+}
+
+body.bg-dark .table {
+    color: #fff;
+    border-color: #2d2d2d;
+}
+
+body.bg-dark .table th {
+    background-color: #252525 !important;
+}
+
+body.bg-dark .table td {
+    border-color: #2d2d2d;
+}
+
+/* Product Card & Modal visual enhancements */
+.product-card {
+    transition: var(--transition-smooth);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
+.product-card img {
+    transition: var(--transition-smooth);
+}
+
+.product-card:hover img {
+    transform: scale(1.03);
+}
+
+.list-group-item {
+    transition: var(--transition-smooth);
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    padding-left: 20px !important;
+}
