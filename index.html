@@ -1,278 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<script>
-    if (localStorage.getItem("isLoggedIn") !== "true") {
-        window.location.href = "login.html";
-    }
-</script>
-
-<title>SmartBuy AI</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link rel="stylesheet" href="css/style.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+    <title>SmartBuy AI - Price Comparison Assistant</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-
-<div class="container">
-
-<a class="navbar-brand fw-bold" href="#">
-<i class="fa-solid fa-cart-shopping"></i>
-SmartBuy AI
-</a>
-
-<button class="navbar-toggler"
-type="button"
-data-bs-toggle="collapse"
-data-bs-target="#menu">
-
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
-<div class="collapse navbar-collapse" id="menu">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link" href="#">Home</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#">Products</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#">Compare</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#">Cart</a>
-</li>
-
-<li class="nav-item" id="navAuthItem">
-<a class="nav-link" href="login.html">Login</a>
-</li>
-
-</ul>
-
-</div>
-
-</div>
-
-</nav>
-
-<!-- HERO -->
-
-<section class="bg-light p-5">
-
-<div class="container">
-
-<div class="row">
-
-<div class="col-md-6">
-
-<h1 class="display-4 fw-bold">
-AI Shopping Assistant
-</h1>
-
-<p class="lead">
-
-Find the Best Product at the Lowest Price.
-
-</p>
-
-<div class="input-group">
-
-<input
-type="text"
-class="form-control"
-placeholder="Search Product">
-
-<button class="btn btn-primary">
-
-<i class="fa fa-search"></i>
-
-Search
-
-</button>
-
-</div>
-
-<br>
-
-<div class="row">
-
-<div class="col">
-
-<input
-type="number"
-class="form-control"
-placeholder="Budget ₹">
-
-</div>
-
-<div class="col">
-
-<select class="form-select">
-
-<option>All Category</option>
-
-<option>Mobile</option>
-
-<option>Laptop</option>
-
-<option>TV</option>
-
-<option>Shoes</option>
-
-<option>Watch</option>
-
-</select>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="col-md-6 text-center">
-
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
-class="img-fluid rounded">
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PRODUCTS -->
-
-<section class="container mt-5">
-
-<h2 class="text-center mb-4">
-
-Trending Products
-
-</h2>
-
-<div class="row" id="productsContainer">
-    <!-- Products will be loaded dynamically here -->
-    <div class="col-12 text-center py-5 text-muted">
-        <i class="fa-solid fa-spinner fa-spin fs-1 mb-3 text-primary"></i>
-        <p>Fetching products from database...</p>
-    </div>
-</div>
-
-</section>
-
-<!-- AI RECOMMENDATION -->
-
-<section class="container mt-5">
-
-<div class="alert alert-info border-0 shadow-sm p-4" style="border-radius: 16px; background-color: rgba(13, 110, 253, 0.05); border-left: 5px solid #0d6efd !important;">
-
-<h4 class="fw-bold mb-2">
-
-🤖 AI Recommendation
-
-</h4>
-
-<p id="recommendationText" class="mb-0">
-
-Computing best catalog deal...
-
-</p>
-
-</div>
-
-</section>
-
-<!-- COMPARISON MODAL -->
-<div class="modal fade" id="comparisonModal" tabindex="-1" aria-labelledby="comparisonModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow" style="border-radius: 20px;">
-            <div class="modal-header bg-primary text-white border-0 py-3" style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
-                <h5 class="modal-title fw-bold" id="comparisonModalLabel">
-                    <i class="fa-solid fa-scale-balanced me-2"></i>Price Comparison
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark glass-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 text-dark d-flex align-items-center" href="#" id="brandLogo">
+                <span class="logo-icon-container"><i class="fa-solid fa-cart-shopping logo-icon"></i></span>
+                <span class="brand-text text-dark" id="brandText">Smart<span class="text-primary-gradient">Buy AI</span></span>
+            </a>
+            <button class="navbar-toggler border-0 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" href="#catalogSection">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" href="#" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke me-1"></i>Theme</a>
+                    </li>
+                    <li class="nav-item" id="navAuthItem">
+                        <a class="btn btn-login-nav ms-2" href="login.html">Login</a>
+                    </li>
+                </ul>
             </div>
-            <div class="modal-body p-4">
-                <h3 id="modalProductName" class="fw-bold text-center mb-1 text-primary"></h3>
-                <div class="text-center mb-4">
-                    <span class="badge bg-light text-dark p-2 border" id="modalProductCategory"></span>
-                </div>
-                
-                <div class="list-group shadow-sm mb-4">
-                    <div class="list-group-item d-flex justify-content-between align-items-center p-3 border-0 border-bottom">
-                        <span><i class="fa-brands fa-amazon text-warning me-2 fs-5"></i>Amazon</span>
-                        <span class="fw-bold fs-5" id="modalAmazonPrice"></span>
-                    </div>
-                    <div class="list-group-item d-flex justify-content-between align-items-center p-3 border-0 border-bottom">
-                        <span><i class="fa-solid fa-bag-shopping text-primary me-2 fs-5"></i>Flipkart</span>
-                        <span class="fw-bold fs-5" id="modalFlipkartPrice"></span>
-                    </div>
-                    <div class="list-group-item d-flex justify-content-between align-items-center p-3 border-0">
-                        <span><i class="fa-solid fa-store text-danger me-2 fs-5"></i>Croma</span>
-                        <span class="fw-bold fs-5" id="modalCromaPrice"></span>
+        </div>
+    </nav>
+
+    <!-- HERO & SEARCH CENTER -->
+    <section class="hero-section py-5 position-relative overflow-hidden">
+        <div class="container position-relative">
+            <div class="row align-items-center gy-5">
+                <!-- Left Column (Search Panel) -->
+                <div class="col-lg-6 text-lg-start text-center">
+                    <span class="badge bg-primary-soft text-primary-gradient px-3 py-2 rounded-pill fw-semibold mb-3 fade-in">
+                        <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Database-Powered Deal Search
+                    </span>
+                    <h1 class="display-4 fw-black text-dark mb-3 fade-in font-heading">
+                        Compare Prices <br>
+                        <span class="text-primary-gradient">Find the Best Deals</span>
+                    </h1>
+                    <p class="lead text-secondary mb-4 fade-in-delay-1">
+                        Search across local inventory, view Flipkart, Amazon, and Croma prices side-by-side, and identify the cheapest option instantly.
+                    </p>
+                    
+                    <!-- Search Widget -->
+                    <div class="glass-panel p-4 mb-3 fade-in-delay-2">
+                        <div class="row g-3">
+                            <!-- Keyword Input -->
+                            <div class="col-12">
+                                <div class="input-group search-input-group shadow-sm">
+                                    <span class="input-group-text bg-white border-0 ps-3 text-muted">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </span>
+                                    <input
+                                        type="text"
+                                        id="searchInput"
+                                        class="form-control border-0 py-3 text-dark bg-white"
+                                        placeholder="Search products in database...">
+                                    <button class="btn btn-premium px-4" onclick="triggerSearch()">
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Budget Input -->
+                            <div class="col-md-6">
+                                <div class="budget-input-wrapper shadow-sm rounded-3 bg-white p-2 d-flex align-items-center">
+                                    <span class="text-muted px-2"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+                                    <input
+                                        type="number"
+                                        id="budgetInput"
+                                        class="form-control border-0 py-2 text-dark"
+                                        placeholder="Max Budget Price">
+                                </div>
+                            </div>
+                            
+                            <!-- Category Dropdown -->
+                            <div class="col-md-6">
+                                <div class="category-select-wrapper shadow-sm rounded-3 bg-white p-2">
+                                    <select id="categorySelect" class="form-select border-0 py-2 text-dark">
+                                        <option value="">All Category</option>
+                                        <option value="Mobile">Mobile</option>
+                                        <option value="Laptop">Laptop</option>
+                                        <option value="TV">TV</option>
+                                        <option value="Shoes">Shoes</option>
+                                        <option value="Watch">Watch</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions & Count -->
+                        <div class="d-flex justify-content-between align-items-center mt-3 px-1">
+                            <span class="small text-muted" id="searchResultCount">Finding catalog...</span>
+                            <button class="btn btn-link btn-sm text-decoration-none p-0 text-primary-gradient fw-semibold" onclick="resetFilters()">
+                                <i class="fa-solid fa-rotate-left me-1"></i>Reset Controls
+                            </button>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="alert alert-success border-0 d-flex justify-content-between align-items-center p-3 mb-0" style="border-radius: 12px; background-color: rgba(25, 135, 84, 0.1); border-left: 5px solid #198754 !important;">
-                    <div>
-                        <strong class="d-block mb-1 text-success"><i class="fa-solid fa-tags me-1"></i> Best Deal:</strong>
-                        <span id="modalBestStore" class="text-secondary fw-semibold"></span>
+                <!-- Right Column (Hero Visuals) -->
+                <div class="col-lg-6 text-center position-relative">
+                    <div class="hero-image-container fade-in">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"
+                            class="img-fluid hero-img" alt="Smart Shopping Assistant">
+                        
+                        <!-- Floating Badges -->
+                        <div class="floating-badge badge-top-left glass-panel p-3 animate-float">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="badge-icon bg-success-soft text-success rounded-circle p-2">
+                                    <i class="fa-solid fa-tags"></i>
+                                </div>
+                                <div class="text-start">
+                                    <div class="small text-muted" style="font-size: 0.75rem;">Verified Prices</div>
+                                    <div class="fw-bold text-dark" style="font-size: 0.85rem;">MySQL Integrated</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-bottom-right glass-panel p-3 animate-float-delayed">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="badge-icon bg-primary-soft text-primary rounded-circle p-2">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="text-start">
+                                    <div class="small text-muted" style="font-size: 0.75rem;">Authentication</div>
+                                    <div class="fw-bold text-dark" style="font-size: 0.85rem;">Secure Session</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <span class="fs-4 fw-bold text-success" id="modalBestPrice"></span>
                 </div>
             </div>
-            <div class="modal-footer border-0">
-                <button type="button" class="btn btn-secondary w-100 py-2" data-bs-dismiss="modal" style="border-radius: 12px; font-weight: 600;">Close</button>
+        </div>
+    </section>
+
+    <!-- AI RECOMMENDATION SECTION -->
+    <section class="container mt-5">
+        <div class="glass-panel ai-recommendation-panel p-4 position-relative overflow-hidden border-0 shadow-sm">
+            <div class="row align-items-center position-relative z-index-1">
+                <div class="col-md-2 text-center text-md-start mb-3 mb-md-0">
+                    <div class="ai-avatar-container d-inline-block p-3 rounded-circle text-primary-gradient shadow-sm">
+                        <i class="fa-solid fa-robot fa-3x ai-avatar-pulse"></i>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <h4 class="fw-bold mb-2 text-dark d-flex align-items-center justify-content-center justify-content-md-start" id="aiTitle">
+                        🤖 SmartBuy AI Agent Recommendation
+                        <span class="badge bg-success-soft text-success fs-7 ms-2 py-1 px-2 rounded-pill">Best Deal Optimizer</span>
+                    </h4>
+                    <p id="recommendationText" class="mb-0 text-secondary lead-sm">
+                        Computing database metrics to deliver recommendations...
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS CATALOG -->
+    <section class="container mt-5 pt-4" id="catalogSection">
+        <div class="section-header d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4 gap-3">
+            <div>
+                <h2 class="fw-black text-dark mb-1" id="catalogTitle">Database Catalog</h2>
+                <p class="text-muted mb-0">Browse through items pulled directly from your local MySQL table</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="sortPriceAscending()">
+                    <i class="fa-solid fa-arrow-up-short-wide me-1"></i>Price: Low to High
+                </button>
+                <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" onclick="sortPriceDescending()">
+                    <i class="fa-solid fa-arrow-down-wide-short me-1"></i>Price: High to Low
+                </button>
+            </div>
+        </div>
+        
+        <!-- Products Grid -->
+        <div class="row" id="productsContainer">
+            <div class="col-12 text-center py-5 text-muted">
+                <i class="fa-solid fa-spinner fa-spin fs-1 mb-3 text-primary"></i>
+                <p>Establishing database connection...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON MODAL -->
+    <div class="modal fade" id="comparisonModal" tabindex="-1" aria-labelledby="comparisonModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow" style="border-radius: 20px;">
+                <div class="modal-header bg-primary text-white border-0 py-3" style="border-top-left-radius: 20px; border-top-right-radius: 20px; background: var(--gradient-primary) !important;">
+                    <h5 class="modal-title fw-bold" id="comparisonModalLabel">
+                        <i class="fa-solid fa-scale-balanced me-2"></i>Price Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <h3 id="modalProductName" class="fw-bold text-center mb-1 text-primary"></h3>
+                    <div class="text-center mb-4">
+                        <span class="badge bg-light text-dark p-2 border" id="modalProductCategory"></span>
+                    </div>
+                    
+                    <div class="list-group shadow-sm mb-4">
+                        <div class="list-group-item d-flex justify-content-between align-items-center p-3 border-0 border-bottom">
+                            <span><i class="fa-brands fa-amazon text-warning me-2 fs-5"></i>Amazon</span>
+                            <span class="fw-bold fs-5" id="modalAmazonPrice"></span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center p-3 border-0 border-bottom">
+                            <span><i class="fa-solid fa-bag-shopping text-primary me-2 fs-5"></i>Flipkart</span>
+                            <span class="fw-bold fs-5" id="modalFlipkartPrice"></span>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center p-3 border-0">
+                            <span><i class="fa-solid fa-store text-danger me-2 fs-5"></i>Croma</span>
+                            <span class="fw-bold fs-5" id="modalCromaPrice"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-success border-0 d-flex justify-content-between align-items-center p-3 mb-0" style="border-radius: 12px; background-color: rgba(25, 135, 84, 0.1); border-left: 5px solid #198754 !important;">
+                        <div>
+                            <strong class="d-block mb-1 text-success"><i class="fa-solid fa-tags me-1"></i> Best Deal:</strong>
+                            <span id="modalBestStore" class="text-secondary fw-semibold"></span>
+                        </div>
+                        <span class="fs-4 fw-bold text-success" id="modalBestPrice"></span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary w-100 py-2" data-bs-dismiss="modal" style="border-radius: 12px; font-weight: 600;">Close</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- FOOTER -->
+    <!-- FOOTER -->
+    <footer class="footer-modern text-white py-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 align-items-center text-center text-md-start">
+                <div class="col-md-6">
+                    <h4 class="fw-black mb-2 text-white">SmartBuy AI</h4>
+                    <p class="text-muted mb-0">The state-of-the-art price tracker and comparative analytics tool for all your tech & custom item orders.</p>
+                </div>
+                <div class="col-md-6 text-md-end text-center text-muted small">
+                    <p class="mb-1">&copy; 2026 SmartBuy AI. All rights reserved.</p>
+                    <p class="mb-0">Designed with premium glassmorphism elements & MySQL backend APIs.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
 
-<footer class="bg-dark text-white text-center p-4 mt-5">
-
-<h4>
-
-SmartBuy AI
-
-</h4>
-
-<p>
-
-AI Shopping Price Comparison System
-
-</p>
-
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script src="js/app.js"></script>
-
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Application Script -->
+    <script src="js/app.js"></script>
 </body>
-
 </html>

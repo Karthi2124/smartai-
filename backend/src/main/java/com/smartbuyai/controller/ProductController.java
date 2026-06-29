@@ -23,6 +23,14 @@ public class ProductController {
         return service.getAllProducts();
     }
 
+    @GetMapping("/search")
+    public List<Product> searchProducts(
+            @RequestParam(value = "query", required = false) String query,
+            @RequestParam(value = "category", required = false) String category,
+            @RequestParam(value = "maxPrice", required = false) Double maxPrice) {
+        return service.searchProducts(query, category, maxPrice);
+    }
+
     @PostMapping
     public Product save(@RequestBody Product product) {
         return service.save(product);

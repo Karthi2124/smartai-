@@ -20,6 +20,12 @@ public class ProductService {
         return repository.findAll();
     }
 
+    public List<Product> searchProducts(String query, String category, Double maxPrice) {
+        String cleanQuery = (query != null && !query.trim().isEmpty()) ? query.trim() : null;
+        String cleanCategory = (category != null && !category.trim().isEmpty() && !category.equalsIgnoreCase("All Category")) ? category.trim() : null;
+        return repository.searchProducts(cleanQuery, cleanCategory, maxPrice);
+    }
+
     public Product save(Product product) {
         return repository.save(product);
     }
